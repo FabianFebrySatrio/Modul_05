@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Foto Alumni UNIKU</title>
+    <!-- Impor jQuery via CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #003366;
+            margin-bottom: 25px;
+        }
+
+        /* Container Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Disembunyikan dulu agar efek fade-in berjalan saat halaman dimuat */
+        .gallery img {
+            display: none;
+            width: 220px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Overlay Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+
+        /* Kotak Modal di Tengah Layar (Kiri: Deskripsi, Kanan: Foto) */
+        .modal-box {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff;
+            width: 85%;
+            max-width: 900px;
+            max-height: 85vh;
+            border-radius: 10px;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        /* Kolom Kiri: Deskripsi */
+        .modal-info {
+            flex: 1 1 250px;
+        }
+
+        .modal-info .badge {
+            display: inline-block;
+            background-color: #e8eef5;
+            color: #003366;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .modal-info h2 {
+            margin: 0 0 6px 0;
+            color: #003366;
+            font-size: 22px;
+        }
+
+        .modal-info .prodi {
+            margin: 0 0 14px 0;
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .modal-info .deskripsi {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            padding: 9px 22px;
+            background-color: #e74c3c;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Kolom Kanan: Foto */
+        .modal-photo {
+            flex: 1.4 1 320px;
+            text-align: center;
+        }
+
+        .modal-photo img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Galeri Foto Alumni UNIKU</h1>
+
+    <!-- Galeri Foto -->
+    <div class="gallery">
+        <img src="fabian.jpg"
+             alt="Alumni UNIKU 1"
+             data-nama="Fabian Febry Satrio"
+             data-angkatan="Angkatan 2019"
+             data-prodi="Sistem Informasi"
+             data-deskripsi="Bekerja sebagai Product Analyst di perusahaan teknologi finansial dan aktif membimbing mahasiswa baru dalam proyek sistem informasi.">
+
+        <img src="m.rizki.jpeg"
+             alt="Alumni UNIKU 2"
+             data-nama="Muhammad Rizki"
+             data-angkatan="Angkatan 2020"
+             data-prodi="Sistem Informasi"
+             data-deskripsi="Merintis usaha kreatif lokal di bidang kuliner dan rutin menjadi narasumber kewirausahaan pada acara temu alumni UNIKU.">
+
+        <img src="ikbal.jpeg"
+             alt="Alumni UNIKU 3"
+             data-nama="Muhammad Ikbal Abdul Aziz"
+             data-angkatan="Angkatan 2018"
+             data-prodi="Teknik Informatika"
+             data-deskripsi="Berkarier sebagai Software Engineer dan sering berbagi materi pengembangan aplikasi web serta Git kepada adik tingkat.">
+
+        <img src="ardika.jpeg"
+             alt="Alumni UNIKU 4"
+             data-nama="Ardika Surya Pratama"
+             data-angkatan="Angkatan 2021"
+             data-prodi="Akuntansi"
+             data-deskripsi="Bekerja di bagian keuangan perusahaan manufaktur dan terlibat aktif dalam program pengabdian masyarakat alumni.">
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="imageModal" class="modal">
+        <div class="modal-box">
+            <!-- Kiri: Deskripsi -->
+            <div class="modal-info">
+                <span id="modalAngkatan" class="badge"></span>
+                <h2 id="modalNama"></h2>
+                <p id="modalProdi" class="prodi"></p>
+                <p id="modalDeskripsi" class="deskripsi"></p>
+                <button id="closeModal" class="close-btn">Close</button>
+            </div>
+
+            <!-- Kanan: Foto -->
+            <div class="modal-photo">
+                <img id="modalImage" src="" alt="Preview Foto Alumni">
+            </div>
+        </div>
+    </div>
+
+    <script src="Tugas_05.js"></script>
+</body>
+</html>
